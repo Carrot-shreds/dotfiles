@@ -1,0 +1,75 @@
+# setup a standerd shell env, to solve plugin sytax error
+emulate -L zsh  # clean all setopts
+setopt append_history
+#setopt share_history
+setopt extended_history
+setopt histignorespace
+setopt hist_find_no_dups
+setopt auto_cd
+setopt extended_glob
+setopt longlistjobs
+setopt notify
+setopt hash_list_all
+setopt completeinword
+setopt nohup
+setopt auto_pushd
+setopt pushd_ignore_dups
+setopt noglobdots
+setopt noshwordsplit
+setopt unset
+
+function source_exist() {
+  [ -f $1 ] && source "$1"
+}
+function env_add() {
+    local name="$1" value="$2" splitter="${3:-:}"
+    declare -n ref="$name"
+    if [[ -z "$ref" ]]; then
+        ref="$value"
+    else
+        ref+="$splitter$value"
+    fi
+    export "$name=$ref"
+}
+source_exist /etc/profile
+source_exist $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
+source_exist $HOME/.config/environment.d/10-home-manager.conf
+fpath+=($HOME/.nix-profile/share/zsh/site-functions)
+path+=($HOME/.config/emacs/bin)
+export EDITOR='nvim'
+
+
+## Plugins & Intergration
+function zvm_config() {
+  ZVM_SYSTEM_CLIPBOARD_ENABLED=true
+  ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
+  ZVM_KEYTIMEOUT=0.03
+  #ZVM_VI_INSERT_ESCAPE_BINDKEY=jk
+}
+if test -n "$KITTY_INSTALLATION_DIR"; then
+    export KITTY_SHELL_INTEGRATION="enabled"
+    source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"
+fi
+eval "$(sheldon source)"
+eval "$(zsh-patina activate)"  # fast syntax highlight 
+eval "$(starship init zsh)"
+
+## History
+HISTSIZE=10000
+SAVEHIST=100000
+HISTFILE=~/.zsh_history
+
+alias home="cd $HOME"
+alias envrg="export | rg"
+alias ls='lsd'
+alias la='ls -al'
+alias ll='ls -l'
+alias v='nvim'
+alias sv='sudo nvim'
+alias f='fastfetch -l small -s os:host:kernel:shell:wm:cpu:gpu:memory:disk:battery:uptime'
+alias ff='fastfetch -s os:host:kernel:shell:display:wm:terminal:cpu:gpu:codec:memory:swap:disk:btrfs:wifi:localip:networkio:battery:datetime:uptime'
+alias y="yazi"
+alias lg="lazygit"
+alias ipa="ip address"
+#alias z='zellij'
+#alias zm='zellij attach main'
