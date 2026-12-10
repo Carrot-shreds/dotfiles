@@ -1,8 +1,8 @@
 [user]
 	name = Carrot-shreds
 	email = carrot_shreds@163.com
-; [url "git@github.com:"]
-; 	insteadOf = https://github.com/
+[url "git@github.com:"]
+	insteadOf = https://github.com/
 [http]
 	proxy = http://127.0.0.1:7890
 [https]
