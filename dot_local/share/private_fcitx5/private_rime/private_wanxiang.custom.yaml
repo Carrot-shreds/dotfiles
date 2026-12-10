@@ -1,0 +1,7 @@
+patch:
+  translator/packs/+:
+  - moe
+  key_binder/bindings/+:
+  - {accept: bracketleft, send: Page_Up, when: paging}
+  - {accept: bracketright, send: Page_Down, when: has_menu}
+  super_processor/select_character: ""
