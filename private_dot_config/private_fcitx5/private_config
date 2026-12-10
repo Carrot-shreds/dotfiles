@@ -1,4 +1,13 @@
 [Hotkey]
 AltTriggerKeys=
+EnumerateGroupForwardKeys=
+EnumerateGroupBackwardKeys=
+TogglePreedit=
 [Hotkey/TriggerKeys]
 0=Control+space
+[Hotkey/PrevPage]
+0=Left
+[Hotkey/NextPage]
+0=Right
+[Behavior]
+DefaultPageSize=7
