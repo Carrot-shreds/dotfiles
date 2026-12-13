@@ -4,7 +4,7 @@ EnumerateGroupForwardKeys=
 EnumerateGroupBackwardKeys=
 TogglePreedit=
 [Hotkey/TriggerKeys]
-0=Control+space
+0=Super+slash
 [Hotkey/PrevPage]
 0=Left
 [Hotkey/NextPage]
