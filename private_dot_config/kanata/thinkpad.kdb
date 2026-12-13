@@ -1,0 +1,124 @@
+(defcfg
+  process-unmapped-keys yes
+  linux-dev /dev/input/by-path/isa0060_serio0_input0
+  linux-continue-if-no-devs-found yes
+)
+
+(defsrc)
+
+(defalias)
+(defvar
+  repress-timeout 180
+  hold-timeout    180
+  ontshot-timeout 200
+  ontshot-timeout-long 500
+)
+
+(deflayermap (base)
+  caps (
+    tap-hold-press $repress-timeout $hold-timeout
+    esc (layer-while-held caps-hold)
+  )
+  lshift (one-shot-press $ontshot-timeout lshift)
+  lctrl (one-shot-press $ontshot-timeout lctrl)
+  lmeta (one-shot-press $ontshot-timeout lmeta)
+  ralt (one-shot-press $ontshot-timeout-long (layer-while-held myralt))
+)
+
+(deflayermap (caps-hold)
+;;move
+  k  up
+  j  down
+  h  left
+  l  right
+  [  home
+  ]  end
+
+;;edit
+  f  Backspace
+  g  Delete
+  enter caps
+
+;;remap-bracket
+  u  [
+  i  ]
+  o  S-[
+  p  S-]
+  n  S-9
+  m  S-0
+  ,  S-,
+  .  S-.
+;;remap-other
+  '  rshift
+  Space (
+    tap-hold-press $repress-timeout $hold-timeout
+    enter (layer-while-held mouse)
+  )
+
+;;app interact
+  ;  S-;               ;;nvim command mode
+  \  (macro C-\ C-n)   ;;nvim normal mode
+  /  M-/               ;;switch input method
+)
+
+(deflayermap (myralt)
+  a      S-1
+  s      S-2
+  d      S-3
+  f      S-4
+  g      S-5
+  h      S-6
+  j      S-7
+  k      S-8
+  q      -
+  w      S--
+  e      =
+  r      S-=
+  z      `
+  x      S-`
+  c      \
+  v      S-\
+  Space (one-shot-press $ontshot-timeout-long (layer-while-held nums))
+)
+
+(deflayermap (nums)
+  a  1
+  s  2
+  d  3
+  f  4
+  g  5
+  h  6
+  j  7
+  k  8
+  l  9
+  ;  0
+  q  f1
+  w  f2
+  e  f3
+  r  f4
+  t  f5
+  y  f6
+  u  f7
+  i  f8
+  o  f9
+  p  f10
+  [  f11
+  ]  f12
+)
+
+(deflayermap (mouse)
+  k  (mwheel-up 10 25)
+  j  (mwheel-down 10 25)
+  h  (mwheel-left 10 25)
+  l  (mwheel-right 10 25)
+   
+  i  (movemouse-accel-up 3 1000 1 5)
+  y  (movemouse-accel-left 3 1000 1 5)
+  u  (movemouse-accel-down 3 1000 1 5)
+  o  (movemouse-accel-right 3 1000 1 5)
+
+  n  esc
+  m  mltp
+  ,  mmtp
+  .  mrtp
+)
